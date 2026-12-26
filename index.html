@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN" data-view="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="description" content="你好，我是 abcdefor。这里是我的个人主页。">
+<meta name="referrer" content="no-referrer">
+<title>abcdefor · 个人主页</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='11' fill='%23b9452e'/%3E%3Cpath d='M6 29 19 10l6 10 3-4 7 13' stroke='%23fffaf0' fill='none' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+* {box-sizing:border-box}
+:root {
+ --ink:#172f40; --muted:#3e5863; --accent:#c44f33; --paper:#fbf6ed;
+ --zenith:#d3e2e4; --middle:#f5f1e6; --horizon:#ffefd9;
+ --sun:#ed7451; --halo:#ffdab0; --peak:#49718d; --slope:#8daaba;
+ --shadow:#395d77; --snow:#fffaed; --shade:#d7e0e1;
+ --cloud:#fffbed; --wisp:#ffeed1; --far:#b1c1c1; --haze:#dbe0d9;
+ --ridge:#7899a8; --trees:#3c667c; --pine:#21475e; --shore:#11344b;
+ --lake:#b1c7cc; --deep:#628ca1; --spark:#fff7e5; --boat:#18394e;
+ --btn:#17384a; --label:#fffef8; --hover:#275469; --rule:#17384a40; --grain:.055;
+}
+:root[data-view="night"] {
+ --ink:#fcf5e6; --muted:#c7d5e1; --accent:#f1b27e; --paper:#162839;
+ --zenith:#101e35; --middle:#284560; --horizon:#8c878e;
+ --sun:#feebbb; --halo:#eeb685; --peak:#294668; --slope:#52718a;
+ --shadow:#1d3651; --snow:#c5dae6; --shade:#7895af;
+ --cloud:#bcd0df; --wisp:#d3ac9a; --far:#596b85; --haze:#536d83;
+ --ridge:#354f6b; --trees:#1c354f; --pine:#12283e; --shore:#0a1a2c;
+ --lake:#526d88; --deep:#142b43; --spark:#eddbb9; --boat:#0d1d31;
+ --btn:#f7eddb; --label:#192f41; --hover:#fffbf4; --rule:#fcf5e657; --grain:.04;
+}
+html,body{margin:0;min-height:100%;color:var(--ink);background:var(--paper)}
+body{font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.sky{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:610px;height:100vh;height:100svh;background:linear-gradient(180deg,var(--zenith),var(--middle) 37%,var(--horizon) 63%,var(--lake));--inset:clamp(26px,6vw,130px)}
+.sky:after {position:absolute;inset:0;z-index:1;content:"";opacity:var(--grain);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.92' filter='url(%23g)'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:multiply}
+.sky:before{position:absolute;inset:0;z-index:-2;content:"";background:radial-gradient(ellipse at 23% 45%,var(--paper),transparent 56%);opacity:.93}
+.art{position:absolute;bottom:0;width:100%;height:98%;z-index:-1;pointer-events:none}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;top:max(4.8vh,23px);left:var(--inset);right:var(--inset);z-index:2}
+.emblem{width:62px;height:44px;display:block}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:grid;place-items:center;background:transparent;border:1px solid var(--rule);width:46px;height:46px;border-radius:50%;padding:0;transition:background .2s}
+button:hover{background:color-mix(in srgb,var(--paper) 64%,transparent)}
+button svg{width:21px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:6px}
+:root[data-view=day] .stars,:root[data-view=day] .day-icon,:root[data-view=night] .night-icon{display:none}
+main{position:absolute;top:27%;left:clamp(48px,11.3vw,300px);z-index:2}
+h1{font-family:Georgia,"Times New Roman","Songti SC",serif;font-weight:400;font-size:clamp(80px,10.1vw,205px);line-height:.98;letter-spacing:-.048em;margin:0 0 0 -.035em;text-rendering:optimizeLegibility}
+h1 span{color:var(--accent);font-size:.84em;vertical-align:.01em;margin-left:.025em}
+p{font-size:clamp(16px,1.25vw,23px);line-height:1.8;letter-spacing:.11em;color:var(--muted);margin:clamp(15px,2.3vh,32px) 0 clamp(23px,4.3vh,50px)}
+.github{display:inline-flex;align-items:center;gap:12px;font-size:17px;font-weight:570;letter-spacing:.01em;text-decoration:none;line-height:1;min-height:54px;padding:0 24px;border-radius:40px;color:var(--label);background:var(--btn);transition:transform .2s,background .2s}
+.github:hover{background:var(--hover);transform:translateY(-2px)}
+.github svg{width:22px;height:22px;fill:currentColor}
+.github svg.arrow{margin-left:12px;width:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+footer{position:absolute;left:var(--inset);bottom:max(26px,4vh);color:#fbf6ed;font-size:13px;font-weight:400;letter-spacing:.065em;z-index:2;text-shadow:0 1px 6px #16324788}
+@media(max-aspect-ratio:6/5){.art{height:79%;width:127%;left:-20%}main{top:24%;left:9%}h1{font-size:13vw}}
+@media(max-aspect-ratio:4/5){
+ .sky{min-height:650px}.art{height:61%;width:164%;left:-55%}header{top:max(23px,env(safe-area-inset-top));}.emblem{width:52px}
+ main{top:17%;left:0;width:100%;text-align:center}h1{font-size:clamp(66px,18.5vw,124px)}p{margin:15px 0 23px;font-size:15px}
+ .github{min-height:50px;font-size:16px;padding:0 22px}footer{bottom:max(19px,env(safe-area-inset-bottom));font-size:12px}
+ .sky:before{background:linear-gradient(transparent 80%,#122e4666)}
+ .sky:after{background:linear-gradient(transparent 85%,#102e4ab3);mix-blend-mode:normal;opacity:1}
+}
+@media(max-width:600px) and (min-aspect-ratio:4/5){h1{font-size:16vw}.art{height:67%;width:142%;left:-40%}main{top:20%;left:8%}p{font-size:15px}}
+@media(min-aspect-ratio:17/9){main{top:24%}h1{font-size:min(9vw,20vh)}.sky{min-height:500px}.art{height:102%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="sky">
+<header>
+ <svg class="emblem" viewBox="0 0 68 46" fill="none" aria-hidden="true">
+  <circle cx="44" cy="15" r="8.5" fill="var(--accent)"/>
+  <path d="M3 33 23 10l19 23M32 33l12-12 14 12M3 33h59M12 39h27m6 0h8" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.3"/>
+ </svg>
+ <button id="theme" type="button" aria-label="切换至夜景" title="切换至夜景" aria-pressed="false">
+  <svg class="night-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9.1 9.1 0 1 0 11 11.1Z"/></svg>
+  <svg class="day-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5m11.2 11.2 1.5 1.5m0-14.2-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+ </button>
+</header>
+<main>
+ <h1>abcdefor<span aria-hidden="true">.</span></h1>
+ <p>你好，欢迎来到我的主页。</p>
+ <a href="https://github.com/abcdefor" class="github" target="_blank" rel="noopener noreferrer" aria-label="访问 abcdefor 的 GitHub 主页">
+ <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg><span>GitHub</span>
+ <svg class="arrow" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M5 4h9v9"/></svg>
+ </a>
+</main>
+<!-- GitHub mark from Primer Octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="fuji" x2=".18" y2="1"><stop stop-color="var(--peak)"/><stop offset=".76" stop-color="var(--slope)"/><stop offset="1" stop-color="var(--haze)"/></linearGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="var(--horizon)" stop-opacity="0"/><stop offset=".78" stop-color="var(--horizon)" stop-opacity=".73"/><stop offset="1" stop-color="var(--horizon)" stop-opacity="0"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="var(--haze)"/><stop offset=".34" stop-color="var(--lake)"/><stop offset="1" stop-color="var(--deep)"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="var(--halo)" stop-opacity=".7"/><stop offset="1" stop-color="var(--halo)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="fade" x2="0" y2="1"><stop stop-color="white" stop-opacity=".75"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <mask id="reflection"><rect x="0" y="647" width="1600" height="253" fill="url(#fade)"/></mask>
+  <path id="mountain" d="M465 652 Q665 605 761 553 L820 526 863 498 907 473 941 447 972 425 995 404 1020 385 1030 374 1041 368 1071 338 1087 320 1097 319 1105 316 1118 320 1135 316 1145 318 1167 340 1191 361 1200 374 1213 384 1258 426 1280 440 1304 461 1360 498 1436 540 Q1514 584 1650 614 V680 H465Z"/>
+  <clipPath id="mountain-cut"><use href="#mountain"/></clipPath>
+  <path id="gull" d="M-16 -4Q-6 -5 0 3Q8 -6 19 -4Q6 -2 0 6Q-5 0 -16 -4" fill="currentColor"/>
+  <path id="pine" d="M0 -67L-2 -57 -7 -54 -3 -54 -10 -45 -5 -46 -13 -38 -8 -39 -15 -32 -9 -33 -19 -23 -11 -24 -20 -17 -13 -18 -22 -9 -13 -10 -24 -3 -5 -5 -3 3 3 4 3 -5 22 -2 14 -10 21 -8 12 -17 18 -16 10 -25 16 -22 9 -31 14 -31 7 -39 12 -37 5 -46 9 -45 3 -54 6 -53 2 -60Z"/>
+ </defs>
+ <g class="stars" fill="var(--snow)" opacity=".83" id="stars"></g>
+ <circle cx="1311" cy="255" r="262" fill="url(#glow)" opacity=".76"/>
+ <ellipse id="sun" cx="1311" cy="255" rx="86" ry="86" fill="var(--sun)"/>
+ <g fill="var(--cloud)" opacity=".51">
+  <path d="M1080 301q118 1 160-9l48-2 42 1 39-4 26 1 34 4 96 5-149 5-160 2z"/>
+  <path d="M1316 265q76 1 105-2l42-6 68 2 75 -1v7l-179 3z"/>
+  <path d="M925 338l67-10 28 5 69 5-117 4-84-1z"/>
+ </g>
+ <g opacity=".84">
+  <use href="#gull" transform="translate(901 263) rotate(-9) scale(.85)"/>
+  <use href="#gull" transform="translate(842 285) rotate(10) scale(.59)"/>
+  <use href="#gull" transform="translate(800 266) rotate(-16) scale(.34)"/>
+  <use href="#gull" transform="translate(870 308) rotate(-15) scale(.33)"/>
+ </g>
+ <g id="peak">
+  <use href="#mountain" fill="url(#fuji)"/>
+  <g clip-path="url(#mountain-cut)">
+   <path fill="var(--shadow)" opacity=".4" d="M1102 314 1048 396 992 455 922 500 848 534 717 593 804 533 1001 380zM1066 415 1037 446 987 504 909 550 1019 499 1116 355zM1145 326 1174 400 1257 502 1239 459z"/>
+   <path fill="var(--shade)" opacity=".45" d="M1103 318 1174 421 1205 482 1254 526 1149 452 1124 380 1099 467zM1146 311 1282 496 1279 474 1397 550 1218 358Z"/>
+   <path fill="var(--shade)" d="M1090 305 1149 306 1239 413 1207 390 1244 443 1192 391 1198 405 1170 382 1186 418 1151 372 1140 371 1137 390 1127 363 1112 398 1108 374 1080 429 1090 391 1057 421 1072 389 1056 402 1057 392 987 455 1036 400 1021 407 1041 382 988 420 1002 384Z"/>
+   <path fill="var(--snow)" d="M1074 309 1150 305 1229 399 1192 373 1213 404 1181 375 1186 391 1150 350 1163 382 1136 353 1141 382 1127 348 1117 363 1114 349 1091 384 1098 357 1074 389 1086 356 1052 386 1071 354 1048 370Z"/>
+   <path fill="var(--snow)" opacity=".74" d="M1130 381 1143 443 1158 474 1146 440ZM1168 397 1187 446 1205 470ZM1026 428 968 482 1003 456ZM1021 392 967 436 998 420ZM1081 417 1046 469 979 523 1059 460Z"/>
+   <g id="strokes" fill="none" stroke="var(--snow)" stroke-width="1.5" opacity=".27"></g>
+   <path fill="url(#mist)" d="M472 412H1600V660H472z"/>
+  </g>
+ </g>
+ <g fill="var(--cloud)" opacity=".53">
+  <path d="M513 504q124-1 206-23l51-8 60 4 97 14 187 12-231-3-63 6-99 3Z"/>
+  <path d="M1174 464q102 2 173-8l87-2 187 11-60 4-247 1Z"/>
+ </g>
+ <path fill="var(--far)" d="M0 476 42 489 82 511 150 530 189 546 215 543 252 552 290 545 351 564 414 573 493 566 541 558 588 561 633 545 660 548 685 542 748 558 818 571 854 588q75 5 150 33L1032 660H0Z"/>
+ <path fill="var(--far)" opacity=".83" d="M800 664q95-38 226-69l27-10 36-2 47 1 78-21 99-4 105-37 57-11 39-9 54-28 52 3v200Z"/>
+ <path fill="url(#mist)" d="M0 516h1600v159H0z"/>
+ <path fill="var(--ridge)" d="M0 518 55 550l63 10 36 18 127 28 66-7 58-10 36 3 63 20 79 5 72 9 84 21H0zM990 648l145-31 42 3 58-15 66-22 41-3 53-9 42-24 35-4 64-28 67-12v166Z"/>
+ <path fill="var(--trees)" d="M0 567q114 1 225 55l112 22Q510 604 659 647H0ZM1184 647l99-29 47 3 41-9 47-17 50-6 132-52v120Z"/>
+ <path fill="url(#water)" d="M0 647H1600V902H0Z"/>
+ <g mask="url(#reflection)" opacity=".31"><use href="#peak" transform="translate(0 1166) scale(1 -.8)"/></g>
+ <path fill="var(--horizon)" opacity=".24" d="M0 647H1600v4H0Z"/>
+ <g id="ripples"></g>
+ <g fill="var(--pine)">
+  <path d="M0 568Q113 613 182 614l52 17 81 1 114 21 102 7-232 2L0 673Z"/>
+  <path d="M1600 568l-145 27-53 26-36 3-57 18-117 16-104 4 141 3 375 3Z"/>
+  <g id="cedars"></g>
+ </g>
+ <g transform="translate(964 722)">
+  <path d="M-37 0 29 0 16 7 -22 7Z" fill="var(--boat)"/>
+  <path d="M1 -68 1 3" stroke="var(--boat)" stroke-width="1.8"/>
+  <path d="M-2 -64 -2 -4 -31 -4 Q-13 -22 -2 -64ZM6 -49 26 -6 5 -5Z" fill="var(--snow)"/>
+  <path d="M-34 11H25M-25 15H12M-18 20H19M-9 26H8M-12 34H6" stroke="var(--spark)" stroke-width="1.7" opacity=".58"/>
+  <path d="M-35 8H23M-23 14H1M-21 18H8" stroke="var(--boat)" opacity=".5"/>
+ </g>
+ <path fill="var(--shore)" d="m0 685 117 24 62 28 46 14 21 11 74 12 50 23 43 11 34 24 41 8 62 40 79 26H0Zm1600-28-43 45-61 17-44 52-39 18-67 31-33 33-80 26-23 28h390Z"/>
+ <g id="foreground" fill="var(--shore)"></g>
+</svg>
+<footer>© 2026 abcdefor</footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const sun = document.getElementById('sun');
+  const art = document.querySelector('.art');
+  function roundSun(){
+    const x=art.clientWidth/1600, y=art.clientHeight/900;
+    if(x && y){
+      const radius=86*Math.sqrt(x*y);
+      sun.setAttribute('rx',radius/x);
+      sun.setAttribute('ry',radius/y);
+    }
+  }
+  roundSun();
+  new ResizeObserver(roundSun).observe(art);
+  const toggle = document.getElementById('theme');
+  function theme(mode) {
+    root.dataset.view=mode;
+    const dark=mode==='night';
+    toggle.setAttribute('aria-pressed', String(dark));
+    toggle.title=dark?'切换至日景':'切换至夜景';
+    toggle.setAttribute('aria-label',toggle.title);
+    document.querySelector('meta[name="theme-color"]').content=dark?'#101e35':'#d3e2e4';
+  }
+  try{ if(localStorage.getItem('landscape')==='night') theme('night') }catch{}
+  toggle.addEventListener('click',()=>{
+    theme(root.dataset.view==='day'?'night':'day');
+    try{localStorage.setItem('landscape',root.dataset.view)}catch{}
+  });
+  let seed=840936;
+  const rand=()=>((seed=(1664525*seed+1013904223)>>>0)/4294967296);
+  const add=(which,tag,attrs)=>{
+    const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+    Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));
+    document.getElementById(which).appendChild(el);
+  };
+  for(let i=0;i<85;i++)add('stars','circle',{cx:rand()*1600,cy:rand()*300,r:rand()*1.35+.36,opacity:rand()*.73+.2});
+  for(let i=0;i<87;i++){
+    const a=(rand()-.51)*2.22, y=340+rand()*104, x=1117+(y-310)*a, dy=28+rand()*100;
+    add('strokes','path',{d:'M'+x+' '+y+' q'+(dy*a*.23)+' '+(dy*.43)+' '+(dy*a*(1.3+rand()*.6))+' '+dy,opacity:rand()*.85});
+  }
+  for(let i=0;i<315;i++){
+    const y=rand()**1.5, x=rand()*1600;
+    add('ripples','path',{d:'M'+x+' '+(650+y*241)+'h'+((rand()*73+8)*(.39+y)),stroke:rand()>.38?'var(--spark)':'var(--pine)','stroke-width':(rand()*.71+.6)*(1+y),opacity:rand()*.35+.05});
+  }
+  for(let i=0;i<105;i++){
+    const y=rand(), x=1310+(rand()-.5)*(80+164*y);
+    add('ripples','path',{d:'M'+x+' '+(648+y*136)+'h'+(rand()*40+7),stroke:'var(--spark)','stroke-width':1+y,opacity:rand()*.53+.1});
+  }
+  function grove(layer,points,density,scale) {
+    for(let i=1;i<points.length;i++){
+      let [x,y]=points[i-1],[xx,yy]=points[i];
+      for(let v=x;v<xx;v+=density*(.47+rand())){
+        const t=(v-x)/(xx-x),h=(y*(1-t)+yy*t),edge=Math.min(1,(Math.abs(v-800)-215)/420);
+        const k=(.24+rand()*.75)*scale*edge;
+        add(layer,'use',{href:'#pine',transform:'translate('+v+' '+(h+1)+') scale('+k*(.55+rand()*.36)+' '+k+')'});
+      }
+    }
+  }
+  grove('cedars',[[0,573],[110,613],[183,615],[245,633],[310,633],[423,655],[477,660]],4,.6);
+  grove('cedars',[[1140,663],[1193,660],[1313,644],[1368,626],[1406,624],[1457,597],[1602,571]],4,.62);
+  grove('foreground',[[0,689],[120,715],[179,742],[243,764],[316,778],[407,813],[476,844],[550,885],[608,903]],9,1.35);
+  grove('foreground',[[1208,906],[1307,856],[1372,810],[1458,771],[1499,724],[1557,704],[1604,660]],10,1.74);
+})();
+</script>
+</body>
+</html>
+
